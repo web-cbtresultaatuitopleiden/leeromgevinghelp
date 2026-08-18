@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help &amp; FAQ — Klantbeheerder | Cbt Leeromgeving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Cbt huisstijl tokens — bron: Brand Identity Book 2022 ===== */
+  :root{
+    --cbt-blauw:#14387F;        /* primair */
+    --cbt-blauw-tint1:#4777BB;
+    --cbt-blauw-tint2:#80BFEA;
+    --cbt-blauw-tint3:#D9EDFC;
+    --cbt-geel:#FBBA00;         /* primair */
+    --cbt-geel-deep:#F59921;
+    --cbt-geel-tint:#F6D8A5;
+    --cbt-donkergrijs:#4B4D4C;  /* steunkleur — tekst op licht */
+    --cbt-grijs:#E8EDF2;        /* steunkleur — achtergronden */
+    --cbt-turquoise:#52BBB5;    /* accent, spaarzaam */
+    --wit:#FFFFFF;
+    --radius:16px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--wit);
+    color:var(--cbt-donkergrijs);
+    font-family:'Signika', 'Trebuchet MS', sans-serif;
+    font-weight:300; /* Signika Light is de body-standaard */
+    font-size:17px;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4,h5{
+    font-family:'Signika', 'Trebuchet MS', sans-serif;
+    font-weight:700; /* titels zijn altijd Bold, nooit een andere zwaarte */
+    color:var(--cbt-blauw);
+    margin:0 0 .4em 0;
+  }
+  a{color:var(--cbt-blauw); text-underline-offset:2px;}
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:3px solid var(--cbt-geel-deep);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+  img{max-width:100%; height:auto; border-radius:12px; border:1px solid var(--cbt-grijs); display:block;}
+
+  /* ronde, gele bullets — conform de iconografie-richtlijn */
+  .faq-body ul:not(.console-list){list-style:none; margin:0 0 12px; padding-left:0;}
+  .faq-body ul:not(.console-list) li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:6px;
+  }
+  .faq-body ul:not(.console-list) li::before{
+    content:"";
+    position:absolute;
+    left:0; top:.62em;
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--cbt-geel);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    background:var(--wit);
+    border-bottom:1px solid var(--cbt-grijs);
+  }
+  .topbar-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo-mark{display:flex; align-items:center; gap:12px;}
+  .logo-mark svg{width:38px; height:auto;}
+  .logo-text{display:flex; flex-direction:column; line-height:1;}
+  .logo-text .cbt{
+    font-weight:700;
+    font-size:1.4rem;
+    color:var(--cbt-blauw);
+    letter-spacing:-0.01em;
+  }
+  .logo-text .tagline{
+    font-weight:300;
+    font-size:.72rem;
+    color:var(--cbt-blauw-tint1);
+    letter-spacing:.01em;
+  }
+  .topbar-tag{
+    font-weight:700;
+    font-size:.7rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--cbt-blauw);
+    background:var(--cbt-grijs);
+    padding:5px 12px;
+    border-radius:100px;
+  }
+  .topbar-contact{
+    color:var(--cbt-donkergrijs);
+    font-size:.88rem;
+    display:flex;
+    gap:18px;
+  }
+  .topbar-contact a{color:var(--cbt-donkergrijs); text-decoration:none;}
+  .topbar-contact a:hover{color:var(--cbt-blauw); text-decoration:underline;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--cbt-blauw);
+    color:var(--wit);
+    padding:60px 24px 64px;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:32px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{
+    font-weight:700;
+    font-size:.8rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--cbt-geel);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero-copy .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--cbt-geel);
+    border-radius:50%;
+    display:inline-block;
+  }
+  .hero h1{
+    color:var(--wit);
+    font-size:clamp(2rem, 3.6vw, 2.7rem);
+    max-width:16ch;
+  }
+  .hero-copy p{
+    color:var(--cbt-blauw-tint3);
+    max-width:52ch;
+    font-size:1.08rem;
+    font-weight:300;
+  }
+  .jumplinks{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:26px;
+  }
+  .jumplinks a{
+    text-decoration:none;
+    color:var(--wit);
+    font-size:.88rem;
+    font-weight:600;
+    padding:9px 18px;
+    border-radius:100px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.28);
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .jumplinks a:hover{background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.45);}
+
+  /* signature element: het merk-eigen 'grafische overlay' — twee overlappende bollen */
+  .hero-bubbles{
+    position:relative;
+    height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .bubble-big{
+    position:absolute;
+    width:230px; height:230px;
+    border-radius:50%;
+    background:rgba(232,237,242,.92); /* Cbt Grijs @92% */
+    color:var(--cbt-blauw);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+    font-weight:300;
+    font-size:1rem;
+    line-height:1.35;
+    left:10px; top:10px;
+  }
+  .bubble-small{
+    position:absolute;
+    width:130px; height:130px;
+    border-radius:50%;
+    background:rgba(251,186,0,.92); /* Cbt Geel @92% */
+    color:var(--cbt-blauw);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:14px;
+    font-weight:600;
+    font-size:.92rem;
+    line-height:1.25;
+    right:0; bottom:0;
+  }
+
+  @media (max-width: 860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-bubbles{height:220px; margin-top:8px;}
+    .bubble-big{width:190px; height:190px; font-size:.9rem;}
+    .bubble-small{width:100px; height:100px; font-size:.8rem;}
+  }
+
+  /* ---------- layout ---------- */
+  .layout{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:48px 24px 80px;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .rail{position:sticky; top:24px; font-size:.9rem;}
+  .rail-title{
+    font-weight:700;
+    font-size:.76rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--cbt-donkergrijs);
+    margin-bottom:10px;
+  }
+  .rail ul{list-style:none; margin:0; padding:0; border-left:2px solid var(--cbt-grijs);}
+  .rail a{
+    display:block;
+    padding:7px 0 7px 16px;
+    color:var(--cbt-donkergrijs);
+    text-decoration:none;
+    border-left:2px solid transparent;
+    margin-left:-2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .rail a:hover{color:var(--cbt-blauw); border-left-color:var(--cbt-geel);}
+
+  main{min-width:0;}
+  section{margin-bottom:64px; scroll-margin-top:24px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:24px;
+    border-bottom:1px solid var(--cbt-grijs);
+    padding-bottom:14px;
+  }
+  .section-head h2{font-size:1.5rem;}
+  .section-count{
+    font-weight:600;
+    font-size:.85rem;
+    color:var(--cbt-blauw-tint1);
+  }
+
+  /* ---------- manual cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  .card{
+    background:var(--wit);
+    border:1px solid var(--cbt-grijs);
+    border-radius:var(--radius);
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    text-decoration:none;
+    color:var(--cbt-donkergrijs);
+    transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{
+    border-color:var(--cbt-geel-deep);
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(20,56,127,.1);
+  }
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .card-icon{
+    width:38px; height:38px;
+    border-radius:10px; /* afgeronde hoeken, nooit scherp */
+    background:var(--cbt-blauw);
+    color:var(--cbt-geel);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700;
+    font-size:.76rem;
+    flex-shrink:0;
+  }
+  .card-version{
+    font-weight:600;
+    font-size:.72rem;
+    color:var(--cbt-blauw);
+    background:var(--cbt-grijs);
+    padding:2px 10px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .card-title{font-weight:600; font-size:1.02rem; color:var(--cbt-blauw);}
+  .card-cta{
+    font-size:.84rem;
+    font-weight:600;
+    color:var(--cbt-blauw-tint1);
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:auto;
+  }
+  .card:hover .card-cta{color:var(--cbt-geel-deep);}
+
+  details.more-roles{margin-top:16px; border-top:1px dashed var(--cbt-grijs); padding-top:16px;}
+  details.more-roles summary{
+    cursor:pointer;
+    font-size:.9rem;
+    font-weight:600;
+    color:var(--cbt-blauw);
+    list-style:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  details.more-roles summary::-webkit-details-marker{display:none;}
+  details.more-roles summary::before{
+    content:"+";
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:20px; height:20px;
+    border:1px solid var(--cbt-grijs);
+    border-radius:6px;
+    font-weight:700;
+    color:var(--cbt-blauw);
+  }
+  details.more-roles[open] summary::before{content:"–";}
+  details.more-roles .cards{margin-top:16px;}
+
+  /* ---------- FAQ accordion ---------- */
+  .faq-item{
+    background:var(--wit);
+    border:1px solid var(--cbt-grijs);
+    border-radius:var(--radius);
+    margin-bottom:12px;
+    overflow:hidden;
+  }
+  .faq-item summary{
+    cursor:pointer;
+    list-style:none;
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    justify-content:space-between;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-summary-left{display:flex; flex-direction:column; gap:4px;}
+  .faq-kicker{
+    font-weight:700;
+    font-size:.72rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--cbt-geel-deep);
+  }
+  .faq-q{font-weight:600; font-size:1.04rem; color:var(--cbt-blauw);}
+  .faq-chevron{
+    flex-shrink:0;
+    width:28px; height:28px;
+    border-radius:50%;
+    border:1px solid var(--cbt-grijs);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .2s ease, background .15s ease;
+    font-size:.85rem;
+    font-weight:700;
+    color:var(--cbt-blauw);
+  }
+  .faq-item[open] .faq-chevron{transform:rotate(45deg); background:var(--cbt-blauw); color:var(--cbt-geel); border-color:var(--cbt-blauw);}
+  .faq-body{padding:0 22px 24px; border-top:1px solid var(--cbt-grijs); padding-top:18px;}
+  .faq-body p{margin:0 0 12px;}
+  .faq-body li{margin-bottom:4px;}
+
+  .steps{list-style:none; margin:0 0 18px; padding:0; counter-reset:step;}
+  .steps > li{counter-increment:step; display:grid; grid-template-columns:34px 1fr; gap:14px; margin-bottom:18px;}
+  .steps > li::before{
+    content:counter(step);
+    font-weight:700;
+    font-size:.9rem;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--cbt-blauw);
+    color:var(--cbt-geel);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step-content > p:first-child{margin-top:4px;}
+  .step-content img{margin-top:8px;}
+
+  /* resultaatgerichte lijsten: vinkjes, conform iconen-richtlijn */
+  .check-list{list-style:none; margin:0 0 12px; padding:0;}
+  .check-list li{position:relative; padding-left:26px; margin-bottom:6px; font-weight:600; color:var(--cbt-blauw);}
+  .check-list li::before{
+    content:"✓";
+    position:absolute; left:0; top:0;
+    width:18px; height:18px;
+    color:var(--cbt-geel-deep);
+    font-weight:700;
+  }
+
+  /* systeempaneel — voor whitelist/cron-overzichten, in Cbt Blauw i.p.v. generiek zwart */
+  .console{background:var(--cbt-blauw); border-radius:var(--radius); overflow:hidden; margin:6px 0 18px;}
+  .console-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 18px; border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .console-label{color:var(--cbt-blauw-tint2); font-size:.76rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase;}
+  .console-dots{display:flex; gap:6px;}
+  .console-dots span{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.25);}
+  .console-list{list-style:none; margin:0; padding:10px 8px;}
+  .console-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:8px 10px; border-radius:8px;
+    color:var(--wit); font-size:.86rem; line-height:1.5; font-weight:300;
+  }
+  .console-list li:hover{background:rgba(255,255,255,.06);}
+  .console-dot{margin-top:6px; width:7px; height:7px; border-radius:50%; background:var(--cbt-geel); flex-shrink:0;}
+  .console-list .sub{padding-left:26px; color:var(--cbt-blauw-tint2); font-size:.82rem;}
+  .console-list .sub::before{content:"› "; color:rgba(255,255,255,.4);}
+  .freq{
+    font-size:.7rem; font-weight:700; color:var(--cbt-blauw);
+    background:var(--cbt-geel); border-radius:100px; padding:1px 9px;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .console-url a{color:var(--wit); text-decoration:none; border-bottom:1px dotted rgba(255,255,255,.4); font-weight:400;}
+  .console-url a:hover{border-bottom-color:var(--wit);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--cbt-blauw); color:var(--cbt-blauw-tint3); padding:40px 24px;}
+  .footer-inner{
+    max-width:var(--maxw); margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px;
+  }
+  .footer-inner strong{color:var(--wit);}
+  .footer-cta{
+    background:var(--cbt-geel); color:var(--cbt-blauw); text-decoration:none;
+    font-weight:700; font-size:.92rem; padding:11px 20px; border-radius:100px;
+  }
+  .footer-cta:hover{background:var(--wit);}
+
+  @media (max-width: 860px){
+    .layout{grid-template-columns:1fr; padding-top:32px;}
+    .rail{position:static; border-bottom:1px solid var(--cbt-grijs); padding-bottom:24px;}
+    .rail ul{display:flex; flex-wrap:wrap; gap:4px 16px; border-left:none;}
+    .rail a{padding:6px 0; border-left:none;}
+    .cards{grid-template-columns:1fr;}
+    .topbar-contact{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-mark">
+      <svg viewBox="0 0 664 461.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Cbt logo">
+        <defs>
+          <radialGradient id="cbtGrad" cx="13.3681" cy="347.531" r="230.12" gradientTransform="matrix(0.9848 -0.1736 -0.1736 -0.9848 56.2384 523.2042)" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#52BBB5"></stop>
+            <stop offset="1" stop-color="#14387F"></stop>
+          </radialGradient>
+          <clipPath id="cbtClip">
+            <path d="M47.6,135.3L298.8,91c7.7-1.4,15.1,3.8,16.4,11.5l44.3,251.2c1.4,7.7-3.8,15.1-11.5,16.4L96.8,414.5 c-7.7,1.4-15.1-3.8-16.4-11.5L36.1,151.7C34.7,144,39.9,136.7,47.6,135.3z"></path>
+          </clipPath>
+        </defs>
+        <path fill="url(#cbtGrad)" d="M47.6,135.3L298.8,91c7.7-1.4,15.1,3.8,16.4,11.5l44.3,251.2c1.4,7.7-3.8,15.1-11.5,16.4L96.8,414.5 c-7.7,1.4-15.1-3.8-16.4-11.5L36.1,151.7C34.7,144,39.9,136.7,47.6,135.3z"></path>
+        <g clip-path="url(#cbtClip)" fill="#FFFFFF">
+          <path d="M370.1,39.5c0,0-0.2,2-0.6,5.7c-0.2,1.9-0.4,4.1-0.7,6.8c-0.1,1.3-0.3,2.8-0.4,4.4 c-0.2,1.8-0.5,3.7-0.8,5.7c-0.5,4-1.2,8.5-1.9,13.3c-0.9,4.6-1.9,9.5-2.9,14.8c-0.5,2.6-1.2,5.3-1.9,8.1s-1.4,5.6-2.1,8.5 c-0.4,1.4-0.7,2.9-1.1,4.4s-0.9,3-1.4,4.5l-2.8,9.2l-0.7,2.4c-0.3,0.8-0.5,1.6-0.8,2.3c-0.6,1.6-1.1,3.2-1.7,4.8 c-1.1,3.2-2.3,6.5-3.5,9.8l-4.1,9.9c-0.7,1.7-1.4,3.4-2.1,5.1c-0.7,1.7-1.6,3.4-2.4,5c-1.6,3.3-3.2,6.7-4.9,10.2 c-1.7,3.4-3.6,6.8-5.4,10.2l-2.8,5.2c-0.9,1.7-2,3.4-3,5.1l-6.2,10.3c-8.9,13.8-18.7,27.1-29.4,39.7 c-11,12.7-22.9,24.7-35.5,35.8c-12.7,10.8-26,20.8-40,29.9c-13.5,8.5-27.5,16.2-42,22.9l-10.6,4.5c-1.8,0.7-3.5,1.5-5.2,2.2 l-5.2,1.9c-3.5,1.3-6.9,2.6-10.3,3.7l-10.2,3.2c-1.7,0.5-3.3,1.1-5,1.5l-5,1.3l-9.7,2.5l-9.5,2l-4.6,1l-2.3,0.5l-2.3,0.4 l-8.8,1.4l-4.2,0.6c-1.4,0.2-2.8,0.3-4.2,0.5l-8,0.8c-2.6,0.3-5.1,0.6-7.5,0.6l-13.7,0.7l-11.6,0h-4.9c-1.6,0-3-0.1-4.4-0.2 l-6.9-0.3l-5.7-0.3l5.7-0.6l6.8-0.7c1.3-0.1,2.8-0.3,4.3-0.4l4.9-0.7l11.4-1.7l13.2-2.7c2.3-0.4,4.7-1.1,7.2-1.7l7.6-2 c1.3-0.4,2.6-0.6,3.9-1l4-1.2l8.2-2.6l2.1-0.6l2.1-0.8l4.2-1.6l8.7-3.2l8.8-3.8l4.5-1.9c1.5-0.6,3-1.4,4.5-2.1l9.1-4.4 c3-1.5,6-3.3,9.1-4.9l4.6-2.5c1.5-0.9,3-1.8,4.5-2.7l9.1-5.6c12.3-8.1,24-16.9,35.1-26.5c11.3-9.9,21.8-20.6,31.7-31.9 c9.6-11.4,18.3-23.3,26.3-35.9c7.5-12.1,14.1-24.6,20-37.6c1.3-3.2,2.6-6.3,3.9-9.4c0.6-1.6,1.3-3.1,1.9-4.6s1.1-3.1,1.7-4.7 c1.1-3.1,2.3-6.1,3.2-9.2s1.9-6.1,2.8-9.1c0.4-1.5,0.9-3,1.3-4.4s0.7-3,1.1-4.4l2.2-8.6c0.6-2.9,1.1-5.7,1.7-8.4 c0.3-1.4,0.5-2.7,0.8-4.1l0.4-2c0.1-0.7,0.2-1.3,0.3-2c0.4-2.7,0.8-5.3,1.1-7.8c0.2-1.3,0.4-2.5,0.6-3.8s0.2-2.5,0.4-3.7 c0.2-2.4,0.5-4.8,0.7-7.1c0.2-2.3,0.5-4.5,0.5-6.7c0.2-4.3,0.4-8.4,0.5-12.1c0-3.5-0.1-6.8-0.1-9.7c0-1.5,0-2.8,0-4.1 c-0.1-1.5-0.1-3-0.2-4.3c-0.1-2.7-0.2-5-0.3-6.9c-0.2-3.7-0.3-5.7-0.3-5.7L293.4,0l80.5,2L370.1,39.5z"></path>
+          <circle cx="72.9" cy="355.2" r="14.2"></circle>
+          <circle cx="157.7" cy="325.3" r="22.7"></circle>
+          <ellipse transform="matrix(0.1602 -0.9871 0.9871 0.1602 -59.5596 459.8761)" cx="240.5" cy="264.9" rx="36.3" ry="36.3"></ellipse>
+          <circle cx="318.2" cy="125.7" r="58"></circle>
+        </g>
+        <circle cx="240.5" cy="264.9" r="22.7" fill="#FBBA00"></circle>
+        <g fill="#14387F">
+          <path d="M437.1,119.8v-2.8c0-8.2-0.9-14.1-2.6-17.8c-1.7-3.7-5-5.6-9.8-5.6c-5.1,0-8.7,2.5-10.7,7.5s-3.1,13.4-3.1,25 c-0.1,4.9,0.3,9.8,1.2,14.6c0.6,3.4,1.8,6.6,3.5,9.5c1.4,2.3,3.4,4.1,5.8,5.2c2.6,1.2,5.4,1.7,8.3,1.6c3.8-0.1,7.6-0.8,11.1-2.2 c4.7-1.8,9.1-4.1,13.1-7c1.5,0.9,2.8,1.9,4,3.2c1.4,1.4,2.7,3,3.8,4.7c1.2,1.8,2.2,3.6,3.1,5.6c0.8,1.8,1.5,3.7,2,5.6 c-5.3,5.4-11.7,9.6-18.8,12.2c-7.5,3-15.5,4.6-23.6,4.6c-15.6,0-27.5-5.1-35.8-15.3s-12.5-24.7-12.5-43.5c0-9.6,1.3-18,4-25.1 c2.3-6.6,6-12.6,10.7-17.7c4.3-4.6,9.5-8.1,15.3-10.5c5.7-2.3,11.8-3.5,18-3.5c6-0.1,11.9,0.8,17.6,2.6c5,1.6,9.7,4.1,13.8,7.4 c3.8,3.1,6.9,7,9,11.5c2.1,4.6,3.2,9.7,3.2,14.7c0,6.1-1.8,10.4-5.4,12.9c-3.9,2.6-8.5,3.9-13.2,3.7 C445.1,121.1,441.1,120.7,437.1,119.8z"></path>
+          <path d="M481.9,175.1V21.2l1.5-1.5h12.9c6.7,0,11.5,1.5,14.4,4.6c2.9,3.1,4.4,8.4,4.4,16v36.4 c7.5-4.9,16.3-7.5,25.3-7.4c12.8,0,22.4,5.2,28.8,15.5c6.5,10.3,9.7,24.2,9.7,41.7c0.1,7.8-1.2,15.5-3.9,22.8 c-2.4,6.6-6.1,12.6-10.9,17.7c-4.8,5-10.6,8.9-17,11.5c-7,2.8-14.5,4.1-22,4.1C508.5,182.5,494.1,180,481.9,175.1z M530.2,96.6 c-5.7,0-10.7,2.4-15.1,7.2v53.3c1.5,0.3,3.1,0.5,4.7,0.7c1.7,0.1,3.5,0.2,5.4,0.2c12.7,0,19-11,19-33 C544.2,106.2,539.5,96.8,530.2,96.6z"></path>
+          <path d="M660.6,71.3c0.9,4,1.3,8.1,1.3,12.1c0,4-0.4,8-1.3,11.9l-26-0.4v50.2c0,6.9,3.2,10.3,9.6,10.3h12.2 c1.8,4.7,2.7,9.6,2.8,14.6c0.1,3.2-0.2,6.4-0.9,9.5c-9.8,1.4-19.8,2.1-29.7,2.2c-18.4,0-27.5-10.1-27.5-30.4V95.1l-17,0.2 c-1.1-3.8-1.6-7.8-1.5-11.8c0-4.1,0.5-8.2,1.5-12.2l17,0.4V59c0-7.4,1.4-12.7,4.3-15.8c2.8-3.1,7.6-4.7,14.3-4.7h13.3l1.5,1.5 v31.7L660.6,71.3z"></path>
+        </g>
+      </svg>
+      <span class="topbar-tag">Klantbeheerder</span>
+    </div>
+    <div class="topbar-contact">
+      <a href="tel:08002287246">0800 – 228 72 46</a>
+      <a href="mailto:info@resultaatuitopleiden.nl">info@resultaatuitopleiden.nl</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Help &amp; FAQ</div>
+      <h1>Alles wat je als klantbeheerder moet weten</h1>
+      <p>Handleidingen, veelgestelde vragen en systeeminformatie over de Cbt Leeromgeving — van gekoppelde accounts tot achtergrondprocessen.</p>
+      <nav class="jumplinks" aria-label="Snel naar sectie">
+        <a href="#handleidingen">Handleidingen</a>
+        <a href="#faq">Veelgestelde vragen</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero-bubbles" aria-hidden="true">
+      <div class="bubble-big">Vind in twee klikken antwoord op je vraag over de Leeromgeving</div>
+      <div class="bubble-small">Klant&shy;beheerder</div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="rail" aria-label="Inhoudsopgave">
+    <div class="rail-title">Op deze pagina</div>
+    <ul>
+      <li><a href="#handleidingen">Handleidingen</a></li>
+      <li><a href="#faq-accounts">Gekoppelde accounts</a></li>
+      <li><a href="#faq-rollen-aanmaken">Rollen aanmaken</a></li>
+      <li><a href="#faq-rollen-inloggen">Rollen inloggen</a></li>
+      <li><a href="#faq-extra-beheerder">Extra klantbeheerder</a></li>
+      <li><a href="#faq-vereisten">Systeemvereisten</a></li>
+      <li><a href="#faq-scorm">SCORM koppelen</a></li>
+      <li><a href="#faq-cron">Achtergrondprocessen</a></li>
+      <li><a href="#faq-remindo">Remindo laadt niet</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="handleidingen">
+      <div class="section-head">
+        <h2>Handleidingen</h2>
+        <span class="section-count">1 hoofddocument · 3 overig</span>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/bestanden/leeromgeving/handleidingen/klantbeheer/030404%20Handleiding%20Leeromgeving%20Beheer%20door%20klant%20V17.pdf" target="_blank" rel="noreferrer noopener">
+          <div class="card-top">
+            <div class="card-icon">PDF</div>
+            <span class="card-version">V17</span>
+          </div>
+          <div class="card-title">Handleiding Klantbeheerder</div>
+          <div class="card-cta">Download PDF →</div>
+        </a>
+      </div>
+
+      <details class="more-roles">
+        <summary>Handleidingen voor andere gebruikersrollen</summary>
+        <div class="cards">
+          <a class="card" href="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/bestanden/leeromgeving/handleidingen/trainer/WB19%20Handleiding%20Leeromgeving%20Trainer%20V08.pdf" target="_blank" rel="noreferrer noopener">
+            <div class="card-top"><div class="card-icon">PDF</div><span class="card-version">V08</span></div>
+            <div class="card-title">Handleiding Trainer</div>
+            <div class="card-cta">Download PDF →</div>
+          </a>
+          <a class="card" href="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/bestanden/leeromgeving/handleidingen/manager/WB25%20Handleiding%20Leeromgeving%20Manager%20V08.pdf" target="_blank" rel="noreferrer noopener">
+            <div class="card-top"><div class="card-icon">PDF</div><span class="card-version">V08</span></div>
+            <div class="card-title">Handleiding Manager</div>
+            <div class="card-cta">Download PDF →</div>
+          </a>
+          <a class="card" href="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/bestanden/leeromgeving/handleidingen/deelnemer/WB17%20Snelstart%20Leeromgeving%20deelnemers%20V09.pdf" target="_blank" rel="noreferrer noopener">
+            <div class="card-top"><div class="card-icon">PDF</div><span class="card-version">V09</span></div>
+            <div class="card-title">Snelstartgids Deelnemer</div>
+            <div class="card-cta">Download PDF →</div>
+          </a>
+        </div>
+      </details>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <h2>Veelgestelde vragen</h2>
+        <span class="section-count">8 vragen</span>
+      </div>
+
+      <details class="faq-item" id="faq-accounts">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Accountbeheer</span>
+            <span class="faq-q">Ik heb meerdere accounts in de Cbt Leeromgeving, kan ik makkelijk schakelen tussen deze accounts?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Ja, dit kan. Heb je meerdere accounts binnen de Cbt Leeromgeving, dan kun je deze eenmalig aan elkaar koppelen en daarna eenvoudig wisselen tussen accounts — zonder telkens uit te loggen en weer in te loggen.</p>
+          <ol class="steps">
+            <li>
+              <div class="step-content">
+                <p>Ga naar <strong>Mijn profiel</strong> en klik op de optie <em>Gekoppelde accounts</em>.</p>
+                <img src="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/afbeeldingen/Help/Deelnemer/gekoppelde-accounts.png" alt="Optie 'Gekoppelde accounts' in het profielmenu" width="721" height="64">
+              </div>
+            </li>
+            <li>
+              <div class="step-content">
+                <p>Kopieer de unieke koppelcode van dit account via de knop <em>Kopieer koppelcode</em>.</p>
+                <img src="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/afbeeldingen/Help/Deelnemer/koppelcode-account.png" alt="Knop om de koppelcode te kopiëren" width="302" height="98">
+              </div>
+            </li>
+            <li>
+              <div class="step-content">
+                <p>Log uit en log in op het andere account dat je wilt koppelen. Ga opnieuw naar <strong>Mijn profiel &rarr; Gekoppelde accounts</strong>, plak de gekopieerde code onder <em>Koppel een nieuw account</em> en klik op <em>Verzenden</em>.</p>
+                <img src="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/afbeeldingen/Help/Deelnemer/gekoppelde-accounts2.png" alt="Overzicht van gekoppelde accounts" width="604" height="208">
+              </div>
+            </li>
+            <li>
+              <div class="step-content">
+                <p>Klik linksonderin op de profielnaam en vervolgens op <em>Account wisselen</em> om te wisselen tussen accounts.</p>
+                <img src="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/afbeeldingen/Help/Deelnemer/schakelen-accounts.png" alt="Menu om van account te wisselen" width="522" height="356">
+              </div>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="faq-item" id="faq-rollen-aanmaken">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Rollen &amp; rechten</span>
+            <span class="faq-q">Welke rollen kan ik als klantbeheerder aanmaken?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Met het account van de klantbeheerder zijn de volgende gebruikersrollen binnen een organisatie aan te maken:</p>
+          <ul>
+            <li>Deelnemer</li>
+            <li>Manager</li>
+            <li>Trainer (indien beschikbaar binnen de organisatie)</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq-item" id="faq-rollen-inloggen">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Rollen &amp; rechten</span>
+            <span class="faq-q">Op welke rollen kan ik als klantbeheerder inloggen?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Vanuit het account van de klantbeheerder is in te loggen op de volgende rollen:</p>
+          <ul>
+            <li>Deelnemer</li>
+            <li>Manager</li>
+          </ul>
+          <p>De rol Trainer kan door de klantbeheerder aangemaakt worden, maar hier is niet direct vanuit het account van klantbeheerder op in te loggen.</p>
+          <img src="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/afbeeldingen/algemeen/dia1.jpg" alt="Schema van rollen en toegang" width="871" height="490">
+        </div>
+      </details>
+
+      <details class="faq-item" id="faq-extra-beheerder">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Accountbeheer</span>
+            <span class="faq-q">Kan ik een extra klantbeheerderaccount aanmaken voor mijn organisatie?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Het is niet mogelijk om als klantbeheerder zelf een nieuwe klantbeheerder aan te maken. Neem contact op met Cbt (<a href="mailto:support@resultaatuitopleiden.nl">support@resultaatuitopleiden.nl</a>) om een klantbeheerder toe te voegen aan een organisatie.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" id="faq-vereisten">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Systeembeheer</span>
+            <span class="faq-q">Wat zijn de vereisten voor het goed functioneren van de Leeromgeving?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Voor een goede weergave van de Cbt Leeromgeving en de gekoppelde Remindo-omgevingen moet, als er binnen het netwerk van de organisatie met een whitelist wordt gewerkt, de volgende adressen op de whitelist staan:</p>
+          <div class="console">
+            <div class="console-bar">
+              <span class="console-label">Netwerktoegang — vereiste domeinen</span>
+              <div class="console-dots"><span></span><span></span><span></span></div>
+            </div>
+            <ul class="console-list">
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://leeromgeving.cbtresultaatuitopleiden.nl/" target="_blank" rel="noreferrer noopener">leeromgeving.cbtresultaatuitopleiden.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://cbt.remindocontent.nl" target="_blank" rel="noreferrer noopener">cbt.remindocontent.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://cbtkennistoetsen.remindotoets.nl" target="_blank" rel="noreferrer noopener">cbtkennistoetsen.remindotoets.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://mijnmbo.remindotoets.nl/" target="_blank" rel="noreferrer noopener">mijnmbo.remindotoets.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://hub.remindotest.com/" target="_blank" rel="noreferrer noopener">hub.remindotest.com</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://cbttraining.remindotoetsmanager.nl" target="_blank" rel="noreferrer noopener">cbttraining.remindotoetsmanager.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://mijnmbo.remindotoetsmanager.nl/" target="_blank" rel="noreferrer noopener">mijnmbo.remindotoetsmanager.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://vapro.remindotoetsmanager.nl/" target="_blank" rel="noreferrer noopener">vapro.remindotoetsmanager.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://support.paragin.nl/" target="_blank" rel="noreferrer noopener">support.paragin.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://sentry.paragin.nl/" target="_blank" rel="noreferrer noopener">sentry.paragin.nl</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://player.vimeo.com/" target="_blank" rel="noreferrer noopener">player.vimeo.com</a></span></li>
+              <li><span class="console-dot"></span><span class="console-url"><a href="https://www.youtube.com/" target="_blank" rel="noreferrer noopener">www.youtube.com</a></span></li>
+            </ul>
+          </div>
+          <p>Sommige klantbeheerders maken daarnaast gebruik van diensten zoals <a href="https://postimages.org/" target="_blank" rel="noreferrer noopener">postimages.org</a> en <a href="https://www.youtube.com" target="_blank" rel="noreferrer noopener">youtube.com</a> (youtu.be) voor het weergeven van extern opgeslagen afbeeldingen en video's in e-learning en opdrachten. Zorg er in dat geval voor dat ook deze domeinen op de whitelist staan.</p>
+          <p>Remindo ondersteunt de laatste twee versies van elke browser (Chrome, Firefox, Edge, enzovoorts) — zorg dat de laatste browserupdates zijn geïnstalleerd.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" id="faq-scorm">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Contentbeheer</span>
+            <span class="faq-q">Hoe koppel ik een SCORM-pakket aan een opdracht?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Je kunt een SCORM-pakket koppelen aan een opdracht. Zo kan bijvoorbeeld ingesteld worden dat een deelnemer bij een opdracht een e-learning doorloopt die is verpakt in een SCORM-pakket — en de opdracht pas kan afronden na het voltooien ervan.</p>
+          <ol class="steps">
+            <li>
+              <div class="step-content">
+                <p><strong>Voeg het SCORM-pakket toe aan de SCORM-bibliotheek.</strong> Klik op de SCORM-knop en vervolgens op toevoegen.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-content">
+                <p><strong>Upload het SCORM-pakket</strong> (ZIP-bestand) en voeg eventueel een categorie toe. Pas eventueel de tekst achter 'Opschrift knop' aan — dit is de tekst die de deelnemer ziet om de e-learning te openen.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-content">
+                <p><strong>Ga naar de opdracht</strong> en koppel het SCORM-pakket onder 'Gekoppeld Scormpakket'. Zet eventueel een vinkje bij 'Scorm voorwaardelijk': is dit vinkje gezet, dan moet het SCORM-pakket de status 'voltooid' terugkoppelen voordat een deelnemer de opdracht kan afronden.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="faq-item" id="faq-cron">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Systeembeheer</span>
+            <span class="faq-q">Welke automatische achtergrondprocessen worden door de Cbt Leeromgeving uitgevoerd?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Onderstaande taken ("crons") draaien, tenzij anders vermeld, automatisch 1× per 24 uur als achtergrondproces — meestal 's nachts tussen 23:00 en 05:00 uur.</p>
+          <div class="console">
+            <div class="console-bar">
+              <span class="console-label">Achtergrondprocessen — cron overzicht</span>
+              <div class="console-dots"><span></span><span></span><span></span></div>
+            </div>
+            <ul class="console-list">
+              <li><span class="console-dot"></span>Synchroniseer AFAS accounts<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Rond trainingen af (indien nog niet gebeurd)<span class="freq">1×/uur</span></li>
+              <li><span class="console-dot"></span>Genereer Bewijs van deelname / Diploma / Certificaat / Deelcertificaat<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Zet trainingen weer open (herhalen training)<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Zet opdrachten klaar voor de deelnemer (o.b.v. startdatum)<span class="freq">1×/uur</span></li>
+              <li><span class="console-dot"></span>Synchroniseer Remindo (oefen)toetsen en rond opdrachten af<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Synchroniseer Remindo / RemindoBooking / MijnMBO resultaten<span class="freq">1×/dag</span></li>
+              <li class="sub">Mail resultaten van de afgelopen drie dagen</li>
+              <li><span class="console-dot"></span>Synchroniseer Remindo kandidaten<span class="freq">1×/uur</span></li>
+              <li><span class="console-dot"></span>Synchroniseer LTI resultaten<span class="freq">1×/uur</span></li>
+              <li><span class="console-dot"></span>Zet deelnemers op inactief zodra "Deactiveren op" is bereikt<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Skills Matrix — activiteiten/opdrachten openen, afronden en vrijstellingen<span class="freq">6×/dag</span></li>
+              <li class="sub">Zet activiteit (opnieuw) op open/actief bij uit-/inschrijven trainingscatalogus</li>
+              <li class="sub">Rond activiteit af wanneer dit nog niet is gebeurd</li>
+              <li class="sub">Rond activiteit af door gekoppelde opdracht / trainingscatalogus / QR-instructie / bewijsstuk</li>
+              <li class="sub">Rond opdracht af na afronden activiteit</li>
+              <li class="sub">Verleen vrijstelling voor activiteit / verberg activiteit</li>
+              <li><span class="console-dot"></span>Mail trainers over openstaande beoordelingen<span class="freq">3×/dag</span></li>
+              <li><span class="console-dot"></span>Mail managers over verstreken deadlines (Eerste deadline / Hercertificering)<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Mail deelnemers / managers (max. 4) over naderende deadlines<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Mail deelnemers over trainingscatalogus-trainingen binnen een week<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Herinnering voor een groep<span class="freq">1×/dag</span></li>
+              <li class="sub">Mail deelnemers 7 dagen vóór de deadline van de eindtoets</li>
+              <li class="sub">Mail trainer(s) 7 dagen, 1 dag vóór en 14 dagen ná de deadline</li>
+              <li><span class="console-dot"></span>Mail deelnemers over nieuwe en openstaande opdrachten<span class="freq">1×/dag</span></li>
+              <li><span class="console-dot"></span>Synchroniseer ROC-planning deelnemers<span class="freq">1×/uur</span></li>
+              <li><span class="console-dot"></span>Check betaalstatus aanmeldformulier en rond af of annuleer<span class="freq">6×/dag</span></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item" id="faq-remindo">
+        <summary>
+          <div class="faq-summary-left">
+            <span class="faq-kicker">Probleemoplossing</span>
+            <span class="faq-q">Remindo opent en ik zie bollen, maar de toets laadt niet. Wat kan ik doen?</span>
+          </div>
+          <span class="faq-chevron">＋</span>
+        </summary>
+        <div class="faq-body">
+          <p>Als Remindo blijft hangen op het laadscherm, komt dit vrijwel altijd doordat de browser of een van de browserextensies verouderd is. Update je browser (en extensies) om dit op te lossen.</p>
+          <img src="https://leeromgeving.cbtresultaatuitopleiden.nl/resources/uploads/afbeeldingen/Updates/2024/10/edge%20(1).png" alt="Voorbeeld van browserupdate-melding" width="538" height="271">
+          <ul class="check-list">
+            <li>Update je browser naar de nieuwste versie</li>
+            <li>Update of verwijder verouderde browserextensies</li>
+            <li>Houd macOS up-to-date, zodat je een recente Safari-versie gebruikt</li>
+          </ul>
+          <p>Remindo ondersteunt de laatste twee versies van elke populaire browser (Chrome, Firefox, Microsoft Edge, enzovoorts). Omdat er zeer secuur wordt omgegaan met gebruikersdata, worden verouderde browsers en browserversies uitgesloten vanwege het verhoogde veiligheidsrisico.</p>
+          <p>Ook macOS moet voldoende up-to-date zijn om met Remindo te blijven werken. Een verouderd systeem kan op een gegeven moment niet meer worden bijgewerkt, waardoor vaak ook een oudere Safari-versie wordt gebruikt — die combinatie kan ervoor zorgen dat toetsen niet starten.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div>Is je vraag niet beantwoord? <strong>Neem contact op met Cbt.</strong></div>
+    <a class="footer-cta" href="mailto:info@resultaatuitopleiden.nl">info@resultaatuitopleiden.nl · 0800 – 228 72 46</a>
+  </div>
+</footer>
+
+</body>
+</html>
